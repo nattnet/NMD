@@ -1,0 +1,8 @@
+node_modules/
+src/generated/
+.cache/
+.DS_Store
+extension/
+dist/
+release/
+docs/verify-report.json

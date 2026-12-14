@@ -1,0 +1,40 @@
+/* NMD colours and fonts: the "Deep Winter" palette, and fonts by role.
+ * Fonts come from the copies installed on the computer (local()), never from the web.
+ * Thai never renders in IBM Plex Sans Thai Looped. */
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThaiLooped-Regular"), local("IBM Plex Sans Thai Looped Regular");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-0DFF, U+0E80-FFFF;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThai-Regular"), local("IBM Plex Sans Thai Regular");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F;}
+@font-face{font-family:'NL Kicker';src:local("IBMPlexSansThai-Regular"), local("IBM Plex Sans Thai Regular");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-Regular"), local("Sarabun Regular");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-Italic"), local("Sarabun Italic");font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThaiLooped-Medium"), local("IBM Plex Sans Thai Looped Medium");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-0DFF, U+0E80-FFFF;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThai-Medium"), local("IBM Plex Sans Thai Medium");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F;}
+@font-face{font-family:'NL Kicker';src:local("IBMPlexSansThai-Medium"), local("IBM Plex Sans Thai Medium");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-Medium"), local("Sarabun Medium");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-MediumItalic"), local("Sarabun Medium Italic");font-weight:500;font-style:italic;font-display:swap;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThaiLooped-SemiBold"), local("IBM Plex Sans Thai Looped SemiBold");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-0DFF, U+0E80-FFFF;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThai-SemiBold"), local("IBM Plex Sans Thai SemiBold");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F;}
+@font-face{font-family:'NL Kicker';src:local("IBMPlexSansThai-SemiBold"), local("IBM Plex Sans Thai SemiBold");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-SemiBold"), local("Sarabun SemiBold");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-SemiBoldItalic"), local("Sarabun SemiBold Italic");font-weight:600;font-style:italic;font-display:swap;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThaiLooped-Bold"), local("IBM Plex Sans Thai Looped Bold");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-0DFF, U+0E80-FFFF;}
+@font-face{font-family:'NL Head';src:local("IBMPlexSansThai-Bold"), local("IBM Plex Sans Thai Bold");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F;}
+@font-face{font-family:'NL Kicker';src:local("IBMPlexSansThai-Bold"), local("IBM Plex Sans Thai Bold");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-Bold"), local("Sarabun Bold");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'NL Body';src:local("Sarabun-BoldItalic"), local("Sarabun Bold Italic");font-weight:700;font-style:italic;font-display:swap;}
+
+:root {
+  --slate: #2f3e52;
+  --slate-blue: #3a4a60;
+  --sapphire: #1d4f91;
+  --teal: #0f9488;
+  --teal-d: #0b7068;
+  --burgundy: #861f41;
+  --wine: #452325;
+  --good: #009e73;
+  --warn: #e69f00;
+  --bad: #d55e00;
+  --font-head: "NL Head", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-kicker: "NL Kicker", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-tagline: "Anuphan", system-ui, sans-serif;
+  --font-body: "NL Body", "Sarabun", system-ui, sans-serif;
+}

@@ -1,0 +1,223 @@
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand" title="Natt's Markdown Desk (NMD)">
+      <span class="monogram" data-icon="markdown" data-icon-size="24" aria-hidden="true" title="Natt's Markdown Desk"></span>
+      <span class="brand-name">Natt's Markdown Desk</span>
+    </div>
+
+    <div class="title-wrap">
+      <input id="doc-title" class="doc-title" aria-label="Document title" spellcheck="false" autocomplete="off">
+      <span class="dirty-dot" id="dirty-dot" title="Unsaved changes" hidden></span>
+      <button type="button" class="file-link" id="file-link" hidden>
+        <span data-icon="fileLinked" data-icon-size="15"></span>
+        <span class="file-link-name"></span>
+        <span class="file-link-state"></span>
+      </button>
+    </div>
+
+    <div class="segmented" id="mode-switch" role="tablist" aria-label="View mode">
+      <button type="button" role="tab" data-mode="split" data-icon="columns" aria-label="Split view" title="Split view"></button>
+      <button type="button" role="tab" data-mode="write" data-icon="pencil" aria-label="Editor only" title="Editor only"></button>
+      <button type="button" role="tab" data-mode="read" data-icon="book" aria-label="Preview only" title="Preview only"></button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btn-docs" data-icon="folder" aria-label="Documents" title="Documents"></button>
+      <button type="button" class="icon-btn" id="btn-outline" data-icon="listTree" aria-label="Outline" title="Outline"></button>
+
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="btn-export" data-icon="download" aria-label="Export" title="Export" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu" id="menu-export" role="menu" hidden>
+          <div class="menu-label">Export</div>
+          <button type="button" role="menuitem" data-action="export-md"><span data-icon="fileText"></span><span>Markdown</span><kbd>.md</kbd></button>
+          <button type="button" role="menuitem" data-action="export-html"><span data-icon="fileCode"></span><span>Standalone HTML</span><kbd>.html</kbd></button>
+          <button type="button" role="menuitem" data-action="export-doc"><span data-icon="fileText"></span><span>Word document</span><kbd>.doc</kbd></button>
+          <button type="button" role="menuitem" data-action="export-txt"><span data-icon="fileText"></span><span>Plain text</span><kbd>.txt</kbd></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-action="print"><span data-icon="printer"></span><span>Print / Save as PDF</span><kbd>⌘P</kbd></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="btn-copy" data-icon="copy" aria-label="Copy" title="Copy" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu" id="menu-copy" role="menu" hidden>
+          <div class="menu-label">Copy</div>
+          <button type="button" role="menuitem" data-action="copy-md"><span data-icon="fileText"></span><span>Markdown source</span></button>
+          <button type="button" role="menuitem" data-action="copy-html"><span data-icon="fileCode"></span><span>Rendered HTML</span></button>
+          <button type="button" role="menuitem" data-action="copy-text"><span data-icon="copy"></span><span>Plain text</span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="btn-theme" data-icon="sun" aria-label="Theme" title="Theme" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu" id="menu-theme" role="menu" hidden>
+          <div class="menu-label">Appearance</div>
+          <button type="button" role="menuitem" data-theme-option="light"><span data-icon="sun"></span><span>Light</span><span class="menu-check" data-check="light"></span></button>
+          <button type="button" role="menuitem" data-theme-option="dark"><span data-icon="moon"></span><span>Dark</span><span class="menu-check" data-check="dark"></span></button>
+          <button type="button" role="menuitem" data-theme-option="system"><span data-icon="monitor"></span><span>System</span><span class="menu-check" data-check="system"></span></button>
+        </div>
+      </div>
+
+      <div class="menu-wrap">
+        <button type="button" class="icon-btn" id="btn-more" data-icon="more" aria-label="More" title="More" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu" id="menu-more" role="menu" hidden>
+          <button type="button" role="menuitem" data-action="open"><span data-icon="folder"></span><span>Open file…</span><kbd>⌘O</kbd></button>
+          <button type="button" role="menuitem" data-action="save"><span data-icon="save"></span><span>Save markdown</span><kbd>⌘S</kbd></button>
+          <button type="button" role="menuitem" data-action="save-as"><span data-icon="download"></span><span>Download a copy…</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-action="toggle-sync"><span data-icon="columns" data-icon-size="15"></span><span>Sync scrolling</span><span class="menu-check" data-check="sync"></span></button>
+          <button type="button" role="menuitem" data-action="fullscreen"><span data-icon="maximize"></span><span>Fullscreen</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-action="shortcuts"><span data-icon="keyboard"></span><span>Keyboard shortcuts</span><kbd>⌘/</kbd></button>
+          <button type="button" role="menuitem" data-action="cheatsheet"><span data-icon="help"></span><span>Markdown cheat sheet</span></button>
+          <button type="button" role="menuitem" data-action="about"><span data-icon="book"></span><span>About & privacy</span></button>
+          <div class="menu-sep"></div>
+          <button type="button" role="menuitem" data-action="reset"><span data-icon="rotate"></span><span>Reset this document…</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="file-bar" id="file-bar" role="alert" hidden>
+    <span data-icon="refresh" data-icon-size="16"></span>
+    <span class="file-bar-text">This file changed on disk.</span>
+    <span class="file-bar-hint">You have edits that are not saved to the file.</span>
+    <span class="file-bar-spacer"></span>
+    <button type="button" class="btn btn-primary" id="file-bar-reload">Reload from file</button>
+    <button type="button" class="btn" id="file-bar-keep">Keep my version</button>
+  </div>
+
+  <main class="workspace" id="workspace">
+    <section class="pane editor-pane" aria-label="Markdown editor">
+      <div class="pane-head editor-head">
+        <div class="format-toolbar" id="format-toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" class="tool-btn" data-format="h1" data-icon="h1" title="Heading 1" aria-label="Heading 1"></button>
+          <button type="button" class="tool-btn" data-format="h2" data-icon="h2" title="Heading 2" aria-label="Heading 2"></button>
+          <span class="tool-sep"></span>
+          <button type="button" class="tool-btn" data-format="bold" data-icon="bold" title="Bold" aria-label="Bold"></button>
+          <button type="button" class="tool-btn" data-format="italic" data-icon="italic" title="Italic" aria-label="Italic"></button>
+          <button type="button" class="tool-btn" data-format="strike" data-icon="strikethrough" title="Strikethrough" aria-label="Strikethrough"></button>
+          <button type="button" class="tool-btn" data-format="code" data-icon="code" title="Inline code" aria-label="Inline code"></button>
+          <button type="button" class="tool-btn" data-format="link" data-icon="link" title="Link" aria-label="Link"></button>
+          <button type="button" class="tool-btn" data-format="image" data-icon="image" title="Image" aria-label="Image"></button>
+          <span class="tool-sep"></span>
+          <button type="button" class="tool-btn" data-format="quote" data-icon="quote" title="Blockquote" aria-label="Blockquote"></button>
+          <button type="button" class="tool-btn" data-format="ul" data-icon="list" title="Bullet list" aria-label="Bullet list"></button>
+          <button type="button" class="tool-btn" data-format="ol" data-icon="listOrdered" title="Numbered list" aria-label="Numbered list"></button>
+          <button type="button" class="tool-btn" data-format="task" data-icon="listChecks" title="Task list" aria-label="Task list"></button>
+          <span class="tool-sep"></span>
+          <button type="button" class="tool-btn" data-format="table" data-icon="table" title="Table" aria-label="Table"></button>
+          <button type="button" class="tool-btn" data-format="codeblock" data-icon="codeBlock" title="Code block" aria-label="Code block"></button>
+          <button type="button" class="tool-btn" data-format="hr" data-icon="minus" title="Horizontal rule" aria-label="Horizontal rule"></button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write Markdown here…" aria-label="Markdown source"></textarea>
+      </div>
+    </section>
+
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize panes" tabindex="0"></div>
+
+    <section class="pane preview-pane" aria-label="Rendered preview">
+      <div class="pane-head preview-head">
+        <div class="preview-title"><span class="dot-live" aria-hidden="true"></span> Preview</div>
+        <div class="preview-meta">
+          <span id="preview-stats">0 words</span>
+          <button type="button" class="chip-btn" data-action="copy-text">Copy</button>
+        </div>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <article class="markdown-body" id="preview"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="status-item" id="save-state"><span class="status-dot" data-icon="dot" data-icon-size="8"></span><span id="save-label">Saved</span></span>
+    <span class="status-item" id="word-count"><span id="wc-words">0 words</span><span id="wc-chars" class="status-secondary">0 characters</span></span>
+    <span class="status-item" id="read-time">0 min read</span>
+    <span class="status-item" id="cursor-pos">Ln 1, Col 1</span>
+    <span class="status-spacer"></span>
+    <span class="status-item file-format" id="file-format" title="How this file's line breaks are written">UTF-8 · LF</span>
+    <span class="status-item local-badge"><span class="status-dot" data-icon="dot" data-icon-size="8"></span>Local · offline</span>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="slideover" id="panel-docs" aria-label="Documents" aria-hidden="true">
+  <div class="panel-head">
+    <h2>Documents</h2>
+    <button type="button" class="icon-btn" data-close-panel data-icon="x" aria-label="Close documents"></button>
+  </div>
+  <div class="panel-search">
+    <span data-icon="search"></span>
+    <input id="doc-search" type="search" placeholder="Search documents" aria-label="Search documents" autocomplete="off">
+  </div>
+  <div class="doc-list" id="doc-list" role="list"></div>
+  <div class="panel-foot">
+    <button type="button" class="btn btn-primary" id="btn-new-doc" data-icon="plus">New document</button>
+    <button type="button" class="btn" id="btn-open-file" data-icon="folder">Open file</button>
+  </div>
+</aside>
+
+<aside class="slideover right" id="panel-outline" aria-label="Outline" aria-hidden="true">
+  <div class="panel-head">
+    <h2>Outline</h2>
+    <button type="button" class="icon-btn" data-close-panel data-icon="x" aria-label="Close outline"></button>
+  </div>
+  <div class="outline-list" id="outline-list"></div>
+  <div class="panel-empty" id="outline-empty">Headings in this document will appear here.</div>
+</aside>
+
+<div class="modal-layer" id="modal-shortcuts" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-head">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button type="button" class="icon-btn" data-close-modal data-icon="x" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      <div class="shortcut-grid" id="shortcut-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-layer" id="modal-cheatsheet" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="cheatsheet-title">
+    <div class="modal-head">
+      <h2 id="cheatsheet-title">Markdown cheat sheet</h2>
+      <button type="button" class="icon-btn" data-close-modal data-icon="x" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint">Click any example to insert it at the cursor.</p>
+      <div class="cheat-grid" id="cheat-grid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-layer" id="modal-about" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="modal-head">
+      <h2 id="about-title">About Natt's Markdown Desk</h2>
+      <button type="button" class="icon-btn" data-close-modal data-icon="x" aria-label="Close"></button>
+    </div>
+    <div class="modal-body prose">
+      <p><strong>Natt's Markdown Desk</strong> (NMD) is a local tool for reading and writing Markdown. Everything —
+      documents, preferences, diagrams — stays on this computer.</p>
+      <ul>
+        <li>No accounts, no analytics, no network requests.</li>
+        <li>Documents are stored in <code>chrome.storage.local</code> under <code>mdlive.state</code>.</li>
+        <li>Markdown is sanitised before rendering; raw scripts and event handlers are stripped.</li>
+        <li>Remote images in Markdown still load from their source when the preview displays them.</li>
+      </ul>
+      <p>Version 1.0.0 · Built for offline writing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div class="drop-overlay" id="drop-overlay" aria-hidden="true"><div class="drop-card"><strong>Drop to open</strong><span>.md, .markdown, .mdx or .txt</span></div></div>
+<input type="file" id="file-input" accept=".md,.markdown,.mdx,.txt,text/markdown,text/plain" hidden>
