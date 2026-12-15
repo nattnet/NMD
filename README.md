@@ -120,5 +120,3 @@ to redraw the icon images.
 MIT — see [LICENSE](LICENSE). NMD includes open-source software listed, with licences, in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The logo and icons are from
 [Tabler Icons](https://tabler.io/icons) (MIT).
-
-Inspired by [markdownlivepreview.dev](https://markdownlivepreview.dev).
